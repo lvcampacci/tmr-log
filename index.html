@@ -1,0 +1,2291 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080909">
+
+<title>TMR LOG | Transporte e Soluções Logísticas</title>
+
+<meta name="description" content="TMR LOG Transportes. Transporte rodoviário nacional, distribuição, transferência de mercadorias e soluções logísticas personalizadas.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold:#b07c29;
+  --gold2:#d9aa55;
+  --white:#e4e4e4;
+  --black:#080909;
+  --dark:#111313;
+  --gray:#858585;
+  --light:#f3f3f0;
+  --ink:#171717;
+}
+
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  background:var(--black);
+  color:var(--white);
+  font-family:'DM Sans',sans-serif;
+  overflow-x:hidden;
+}
+
+a {
+  color:inherit;
+  text-decoration:none;
+}
+
+button {
+  font:inherit;
+}
+
+::selection {
+  background:var(--gold);
+  color:#000;
+}
+
+.container {
+  width:min(1250px,90%);
+  margin:auto;
+}
+
+.gold {
+  color:var(--gold2);
+}
+
+.condensed {
+  font-family:'Barlow Condensed',sans-serif;
+}
+
+.noise {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:100;
+  opacity:.025;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:65px 65px;
+}
+
+.eyebrow {
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--gold2);
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.eyebrow:before {
+  content:"";
+  width:27px;
+  height:2px;
+  background:var(--gold);
+  flex-shrink:0;
+}
+
+/* HEADER */
+
+header {
+  height:88px;
+  position:absolute;
+  width:100%;
+  z-index:50;
+  top:0;
+  left:0;
+  border-bottom:1px solid rgba(255,255,255,.09);
+  background:rgba(8,9,9,.65);
+  backdrop-filter:blur(14px);
+}
+
+.nav {
+  height:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.brand-symbol {
+  width:45px;
+  height:45px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--gold);
+  color:var(--gold2);
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:900;
+  font-size:27px;
+  transform:skew(-8deg);
+  box-shadow:0 0 20px rgba(176,124,41,.12);
+}
+
+.brand-name {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:29px;
+  font-weight:900;
+  letter-spacing:1px;
+  line-height:1;
+}
+
+.brand-name span {
+  color:var(--gold2);
+}
+
+.brand-sub {
+  font-size:8px;
+  letter-spacing:4px;
+  color:#999;
+  margin-top:5px;
+}
+
+.nav-links {
+  display:flex;
+  align-items:center;
+  gap:30px;
+}
+
+.nav-links a {
+  font-size:11px;
+  color:#ccc;
+  transition:.3s;
+}
+
+.nav-links a:hover {
+  color:var(--gold2);
+}
+
+.nav-quote {
+  border:1px solid var(--gold);
+  padding:13px 20px;
+  color:var(--gold2)!important;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.nav-quote:hover {
+  background:var(--gold);
+  color:#080909!important;
+}
+
+.menu-btn {
+  display:none;
+  background:none;
+  border:0;
+  color:white;
+  font-size:28px;
+  cursor:pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height:850px;
+  height:100vh;
+  max-height:1050px;
+  position:relative;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  background:#080909;
+}
+
+.hero-photo {
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(90deg,#080909 0%,rgba(8,9,9,.94) 28%,rgba(8,9,9,.44) 65%,rgba(8,9,9,.25)),
+    linear-gradient(0deg,#080909 0%,transparent 45%),
+    url('https://images.unsplash.com/photo-1519003722824-194d4455a60c?auto=format&fit=crop&w=2200&q=90') center 58%/cover;
+  transform:scale(1.08);
+  animation:heroZoom 16s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+  from {transform:scale(1.08);}
+  to {transform:scale(1.16);}
+}
+
+.hero::after {
+  content:"";
+  position:absolute;
+  right:-250px;
+  top:10%;
+  width:650px;
+  height:650px;
+  border:1px solid rgba(176,124,41,.17);
+  border-radius:50%;
+  box-shadow:
+    0 0 0 45px rgba(176,124,41,.025),
+    0 0 0 90px rgba(176,124,41,.02);
+  pointer-events:none;
+}
+
+.hero-inner {
+  position:relative;
+  z-index:3;
+  width:100%;
+  padding-top:85px;
+}
+
+.hero-content {
+  max-width:760px;
+}
+
+.hero-label {
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 15px;
+  border:1px solid rgba(176,124,41,.4);
+  background:rgba(176,124,41,.08);
+  color:var(--gold2);
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:3px;
+  margin-bottom:35px;
+}
+
+.pulse-dot {
+  width:8px;
+  height:8px;
+  background:#e6b44d;
+  border-radius:50%;
+  position:relative;
+  box-shadow:0 0 10px #e6b44d;
+  animation:pulse 1.8s infinite;
+}
+
+.pulse-dot:after {
+  content:"";
+  position:absolute;
+  inset:-5px;
+  border:1px solid var(--gold2);
+  border-radius:50%;
+  animation:ring 1.8s infinite;
+}
+
+@keyframes pulse {
+  0%,100% {opacity:1;}
+  50% {opacity:.45;}
+}
+
+@keyframes ring {
+  0% {transform:scale(.5);opacity:.9;}
+  100% {transform:scale(2.5);opacity:0;}
+}
+
+.hero h1 {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(75px,10vw,140px);
+  font-weight:900;
+  line-height:.77;
+  letter-spacing:-3px;
+  text-transform:uppercase;
+}
+
+.hero h1 .line-gold {
+  display:block;
+  color:var(--gold2);
+  margin:15px 0;
+  text-shadow:0 0 45px rgba(176,124,41,.2);
+}
+
+.hero h1 .line-small {
+  display:block;
+  font-size:.56em;
+  letter-spacing:1px;
+  color:#ddd;
+  margin-top:22px;
+}
+
+.hero-description {
+  max-width:510px;
+  font-size:14px;
+  color:#aaa;
+  line-height:1.9;
+  margin:36px 0 30px;
+}
+
+.hero-actions {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:25px;
+}
+
+.primary-btn {
+  display:inline-flex;
+  align-items:center;
+  gap:15px;
+  padding:18px 25px;
+  background:var(--gold);
+  color:#090909;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:1px;
+  transition:.3s;
+  position:relative;
+  overflow:hidden;
+}
+
+.primary-btn:before {
+  content:"";
+  position:absolute;
+  inset:0;
+  transform:translateX(-120%) skew(-20deg);
+  background:rgba(255,255,255,.22);
+  transition:.6s;
+}
+
+.primary-btn:hover:before {
+  transform:translateX(120%) skew(-20deg);
+}
+
+.primary-btn:hover {
+  background:var(--gold2);
+  transform:translateY(-4px);
+}
+
+.text-link {
+  font-size:11px;
+  color:#ddd;
+  border-bottom:1px solid var(--gold);
+  padding-bottom:7px;
+}
+
+.hero-index {
+  position:absolute;
+  right:5%;
+  bottom:105px;
+  z-index:4;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  color:#aaa;
+  font-size:9px;
+  letter-spacing:2px;
+}
+
+.hero-index strong {
+  color:var(--gold2);
+  font-size:28px;
+  font-family:'Barlow Condensed',sans-serif;
+}
+
+.hero-side {
+  position:absolute;
+  right:4%;
+  top:43%;
+  z-index:3;
+  writing-mode:vertical-rl;
+  font-size:9px;
+  letter-spacing:4px;
+  color:rgba(255,255,255,.55);
+}
+
+.hero-scroll {
+  position:absolute;
+  left:5%;
+  bottom:37px;
+  display:flex;
+  align-items:center;
+  gap:13px;
+  font-size:9px;
+  letter-spacing:3px;
+  color:#999;
+  z-index:3;
+}
+
+.scroll-line {
+  width:45px;
+  height:1px;
+  background:var(--gold);
+  position:relative;
+  overflow:hidden;
+}
+
+.scroll-line:after {
+  content:"";
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:white;
+  animation:scrollLine 1.5s infinite;
+}
+
+@keyframes scrollLine {
+  from {transform:translateX(-100%);}
+  to {transform:translateX(100%);}
+}
+
+/* DIVISOR ANIMADO */
+
+.motion-divider {
+  height:90px;
+  background:#f3f3f0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+
+.motion-divider:before,
+.motion-divider:after {
+  content:"";
+  position:absolute;
+  width:35%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+}
+
+.motion-divider:before {
+  left:0;
+}
+
+.motion-divider:after {
+  right:0;
+}
+
+.motion-core {
+  width:40px;
+  height:40px;
+  border:1px solid var(--gold);
+  transform:rotate(45deg);
+  display:grid;
+  place-items:center;
+  position:relative;
+}
+
+.motion-core:after {
+  content:"";
+  width:9px;
+  height:9px;
+  background:var(--gold);
+  box-shadow:0 0 15px var(--gold);
+  animation:pulse 1.5s infinite;
+}
+
+/* INTRO - FUNDO BRANCO */
+
+.intro {
+  padding:140px 0;
+  position:relative;
+  overflow:hidden;
+  background:var(--light);
+  color:var(--ink);
+}
+
+.intro:after {
+  content:"TMR";
+  position:absolute;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:450px;
+  font-weight:900;
+  color:rgba(0,0,0,.025);
+  right:-60px;
+  top:40px;
+  pointer-events:none;
+}
+
+.intro-layout {
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  gap:90px;
+  align-items:center;
+  position:relative;
+  z-index:2;
+}
+
+.intro-visual {
+  position:relative;
+  min-height:520px;
+}
+
+.intro-visual img {
+  width:100%;
+  height:520px;
+  object-fit:cover;
+  filter:grayscale(35%);
+}
+
+.intro-visual:before {
+  content:"";
+  position:absolute;
+  inset:20px -20px -20px 20px;
+  border:1px solid var(--gold);
+  z-index:-1;
+}
+
+.photo-label {
+  position:absolute;
+  bottom:30px;
+  left:-25px;
+  background:var(--gold);
+  color:#080909;
+  padding:20px 24px;
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.intro .eyebrow {
+  color:var(--gold);
+}
+
+.intro-copy h2 {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(48px,6vw,78px);
+  line-height:.93;
+  text-transform:uppercase;
+  margin:25px 0;
+  color:#171717;
+}
+
+.intro-copy h2 .gold {
+  color:var(--gold);
+}
+
+.intro-copy p {
+  color:#666;
+  font-size:13px;
+  line-height:2;
+  margin-bottom:18px;
+}
+
+.intro-bottom {
+  margin-top:40px;
+  padding-top:25px;
+  border-top:1px solid #d2d2d2;
+  display:flex;
+  gap:30px;
+  align-items:center;
+}
+
+.intro-bottom strong {
+  color:var(--gold);
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:35px;
+}
+
+.intro-bottom span {
+  color:#777;
+  font-size:10px;
+  line-height:1.6;
+  max-width:130px;
+}
+
+/* OPERAÇÃO - FUNDO PRETO */
+
+.operation {
+  padding:125px 0;
+  background:#101212;
+  position:relative;
+  overflow:hidden;
+  color:var(--white);
+}
+
+.operation:before {
+  content:"";
+  position:absolute;
+  top:-200px;
+  left:-200px;
+  width:500px;
+  height:500px;
+  border:1px solid rgba(176,124,41,.12);
+  border-radius:50%;
+  box-shadow:0 0 0 50px rgba(176,124,41,.025),0 0 0 100px rgba(176,124,41,.02);
+}
+
+.operation-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  gap:40px;
+  margin-bottom:60px;
+  position:relative;
+}
+
+.operation-heading h2 {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(45px,6vw,75px);
+  text-transform:uppercase;
+  line-height:.9;
+  margin-top:20px;
+}
+
+.operation-heading p {
+  max-width:350px;
+  font-size:12px;
+  color:#999;
+  line-height:1.9;
+}
+
+.control-panel {
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  border:1px solid #333;
+  background:#090b0b;
+  position:relative;
+  z-index:2;
+}
+
+.map-panel {
+  min-height:470px;
+  position:relative;
+  overflow:hidden;
+  padding:30px;
+  border-right:1px solid #333;
+  background:
+    radial-gradient(ellipse at center,rgba(176,124,41,.08),transparent 70%),
+    #0a0d0d;
+}
+
+.panel-top {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-size:9px;
+  letter-spacing:2px;
+  color:#aaa;
+}
+
+.live-indicator {
+  color:#d6ae60;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font-weight:800;
+}
+
+.live-indicator i {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#c99a43;
+  box-shadow:0 0 12px #c99a43;
+  animation:pulse 1.3s infinite;
+}
+
+.map-svg {
+  width:100%;
+  height:350px;
+  margin-top:20px;
+  overflow:visible;
+}
+
+.map-land {
+  fill:rgba(176,124,41,.07);
+  stroke:rgba(176,124,41,.24);
+  stroke-width:1;
+}
+
+.route {
+  fill:none;
+  stroke:#b07c29;
+  stroke-width:2;
+  stroke-dasharray:8 8;
+  animation:routeMove 3s linear infinite;
+}
+
+@keyframes routeMove {
+  to {stroke-dashoffset:-64;}
+}
+
+.map-point {
+  fill:#e7b85e;
+  filter:drop-shadow(0 0 7px #dba33e);
+}
+
+.map-ring {
+  fill:none;
+  stroke:#e7b85e;
+  stroke-width:1.5;
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:mapPulse 2s infinite;
+}
+
+@keyframes mapPulse {
+  0% {transform:scale(.5);opacity:1;}
+  100% {transform:scale(3);opacity:0;}
+}
+
+.map-caption {
+  position:absolute;
+  bottom:25px;
+  left:30px;
+  right:30px;
+  display:flex;
+  justify-content:space-between;
+  font-size:9px;
+  color:#888;
+  letter-spacing:1px;
+}
+
+.map-caption strong {
+  color:var(--gold2);
+}
+
+.operation-info {
+  padding:45px 35px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+.operation-info h3 {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:38px;
+  text-transform:uppercase;
+  line-height:1;
+  margin:22px 0;
+}
+
+.operation-info>p {
+  color:#999;
+  font-size:12px;
+  line-height:1.9;
+}
+
+.status-list {
+  margin-top:30px;
+}
+
+.status-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid #272727;
+  padding:17px 0;
+  font-size:11px;
+  color:#bbb;
+  gap:10px;
+}
+
+.status-row span:last-child {
+  color:var(--gold2);
+  font-weight:800;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.status-row span:last-child:before {
+  content:"";
+  width:6px;
+  height:6px;
+  background:var(--gold2);
+  border-radius:50%;
+  box-shadow:0 0 8px var(--gold);
+  flex-shrink:0;
+}
+
+/* SERVIÇOS - FUNDO BRANCO */
+
+.services {
+  padding:135px 0;
+  overflow:hidden;
+  background:var(--light);
+  color:var(--ink);
+}
+
+.services-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:end;
+  margin-bottom:60px;
+  gap:30px;
+}
+
+.services-header h2 {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(55px,7vw,90px);
+  line-height:.87;
+  text-transform:uppercase;
+  margin-top:22px;
+  color:#161616;
+}
+
+.services-header h2 .gold {
+  color:var(--gold);
+}
+
+.services-header p {
+  max-width:300px;
+  color:#777;
+  font-size:12px;
+  line-height:1.9;
+}
+
+.services .eyebrow {
+  color:var(--gold);
+}
+
+.service-list {
+  border-top:1px solid #ccc;
+}
+
+.service-item {
+  display:grid;
+  grid-template-columns:90px 1fr 300px 45px;
+  gap:25px;
+  align-items:center;
+  padding:32px 15px;
+  border-bottom:1px solid #ccc;
+  position:relative;
+  transition:.4s;
+}
+
+.service-item:before {
+  content:"";
+  position:absolute;
+  left:0;
+  top:0;
+  width:0;
+  height:100%;
+  background:rgba(176,124,41,.08);
+  transition:.5s;
+  z-index:0;
+}
+
+.service-item:hover:before {
+  width:100%;
+}
+
+.service-item>* {
+  position:relative;
+  z-index:1;
+}
+
+.service-item:hover {
+  padding-left:28px;
+}
+
+.service-num {
+  font-family:'Barlow Condensed',sans-serif;
+  color:var(--gold);
+  font-size:24px;
+}
+
+.service-item h3 {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:35px;
+  text-transform:uppercase;
+  color:#191919;
+}
+
+.service-item p {
+  font-size:11px;
+  color:#777;
+  line-height:1.8;
+}
+
+.service-arrow {
+  width:40px;
+  height:40px;
+  border:1px solid #aaa;
+  display:grid;
+  place-items:center;
+  color:var(--gold);
+  transition:.3s;
+}
+
+.service-item:hover .service-arrow {
+  background:var(--gold);
+  color:#080909;
+  transform:rotate(45deg);
+  border-color:var(--gold);
+}
+
+/* MONITORAMENTO - FUNDO PRETO */
+
+.tracking {
+  padding:125px 0;
+  background:#090909;
+  color:var(--white);
+  position:relative;
+  overflow:hidden;
+}
+
+.tracking:after {
+  content:"";
+  position:absolute;
+  right:-180px;
+  bottom:-180px;
+  width:450px;
+  height:450px;
+  border:1px solid rgba(176,124,41,.13);
+  border-radius:50%;
+  box-shadow:0 0 0 55px rgba(176,124,41,.025),0 0 0 110px rgba(176,124,41,.018);
+}
+
+.tracking-grid {
+  display:grid;
+  grid-template-columns:.95fr 1.05fr;
+  gap:75px;
+  align-items:center;
+  position:relative;
+  z-index:2;
+}
+
+.tracking-image {
+  min-height:480px;
+  position:relative;
+  background:
+    linear-gradient(0deg,rgba(0,0,0,.2),transparent),
+    url('https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=1100&q=85') center/cover;
+}
+
+.tracking-image:after {
+  content:"MONITORAMENTO 24H";
+  position:absolute;
+  bottom:25px;
+  left:25px;
+  background:var(--gold);
+  color:#090909;
+  padding:14px 18px;
+  font-size:9px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.tracking-content h2 {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(45px,6vw,75px);
+  line-height:.9;
+  text-transform:uppercase;
+  margin:25px 0;
+}
+
+.tracking-content>p {
+  font-size:13px;
+  color:#999;
+  line-height:2;
+  margin-bottom:20px;
+}
+
+.tracking-feature {
+  display:flex;
+  gap:16px;
+  padding:18px 0;
+  border-bottom:1px solid #292929;
+}
+
+.feature-check {
+  width:30px;
+  height:30px;
+  background:rgba(176,124,41,.16);
+  color:var(--gold2);
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+}
+
+.tracking-feature strong {
+  display:block;
+  font-size:12px;
+  margin-bottom:6px;
+}
+
+.tracking-feature p {
+  font-size:11px;
+  color:#888;
+}
+
+/* SEGURANÇA - FUNDO BRANCO */
+
+.security {
+  padding:130px 0;
+  background:#f0f0ed;
+  color:#161616;
+  position:relative;
+  overflow:hidden;
+}
+
+.security-layout {
+  display:grid;
+  grid-template-columns:1fr .9fr;
+  gap:90px;
+  align-items:center;
+}
+
+.security .eyebrow {
+  color:var(--gold);
+}
+
+.security-copy h2 {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(55px,7vw,85px);
+  line-height:.88;
+  text-transform:uppercase;
+  margin:25px 0;
+  color:#161616;
+}
+
+.security-copy h2 .gold {
+  color:var(--gold);
+}
+
+.security-copy p {
+  font-size:13px;
+  color:#666;
+  line-height:2;
+  max-width:540px;
+}
+
+.security-mark {
+  margin-top:35px;
+  display:inline-flex;
+  align-items:center;
+  gap:15px;
+  border-top:1px solid #ccc;
+  border-bottom:1px solid #ccc;
+  padding:18px 0;
+}
+
+.security-mark .shield {
+  width:45px;
+  height:45px;
+  display:grid;
+  place-items:center;
+  border:1px solid var(--gold);
+  color:var(--gold);
+  font-size:22px;
+}
+
+.security-mark span {
+  font-size:10px;
+  line-height:1.7;
+  color:#777;
+}
+
+.security-mark strong {
+  color:#191919;
+}
+
+.radar {
+  width:min(400px,100%);
+  aspect-ratio:1;
+  margin:auto;
+  border-radius:50%;
+  border:1px solid rgba(176,124,41,.4);
+  position:relative;
+  display:grid;
+  place-items:center;
+  background:
+    radial-gradient(circle,rgba(176,124,41,.1) 0 1px,transparent 2px),
+    repeating-radial-gradient(circle,transparent 0 49px,rgba(176,124,41,.18) 50px 51px);
+  box-shadow:0 0 60px rgba(176,124,41,.08),inset 0 0 50px rgba(176,124,41,.06);
+}
+
+.radar:before {
+  content:"";
+  position:absolute;
+  width:50%;
+  height:50%;
+  left:50%;
+  top:50%;
+  transform-origin:top left;
+  background:conic-gradient(from 0deg,rgba(176,124,41,.0),rgba(176,124,41,.35));
+  border-radius:0 100% 0 0;
+  animation:radarSpin 5s linear infinite;
+}
+
+@keyframes radarSpin {
+  to {transform:rotate(360deg);}
+}
+
+.radar-center {
+  width:75px;
+  height:75px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:var(--gold);
+  color:#090909;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:28px;
+  font-weight:900;
+  box-shadow:0 0 30px rgba(176,124,41,.5);
+  z-index:2;
+}
+
+.radar-point {
+  position:absolute;
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--gold2);
+  box-shadow:0 0 12px var(--gold2);
+}
+
+.radar-point:after {
+  content:"";
+  position:absolute;
+  inset:-7px;
+  border:1px solid var(--gold2);
+  border-radius:50%;
+  animation:ring 2s infinite;
+}
+
+.rp1 {top:22%;left:28%;}
+.rp2 {top:37%;right:18%;animation-delay:.5s;}
+.rp3 {bottom:22%;left:35%;animation-delay:1s;}
+.rp4 {bottom:30%;right:27%;animation-delay:1.5s;}
+
+.radar-label {
+  position:absolute;
+  bottom:12%;
+  color:#777;
+  font-size:8px;
+  letter-spacing:3px;
+  z-index:3;
+}
+
+/* CTA - FUNDO DOURADO */
+
+.final-cta {
+  padding:110px 0;
+  position:relative;
+  overflow:hidden;
+  background:var(--gold);
+  color:#090909;
+}
+
+.final-cta:before {
+  content:"";
+  position:absolute;
+  width:600px;
+  height:600px;
+  border:1px solid rgba(0,0,0,.15);
+  border-radius:50%;
+  right:-120px;
+  top:-230px;
+  box-shadow:0 0 0 60px rgba(0,0,0,.035),0 0 0 120px rgba(0,0,0,.025);
+}
+
+.final-cta:after {
+  content:"TMR LOG";
+  position:absolute;
+  right:-30px;
+  bottom:-60px;
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:200px;
+  font-weight:900;
+  color:rgba(0,0,0,.045);
+  white-space:nowrap;
+}
+
+.cta-content {
+  position:relative;
+  z-index:2;
+  max-width:850px;
+}
+
+.final-cta .eyebrow {
+  color:#211708;
+}
+
+.final-cta .eyebrow:before {
+  background:#211708;
+}
+
+.cta-content h2 {
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:clamp(60px,9vw,110px);
+  text-transform:uppercase;
+  line-height:.85;
+  margin:25px 0;
+  color:#090909;
+}
+
+.cta-content h2 span {
+  color:#f0e6d2;
+}
+
+.cta-content p {
+  max-width:520px;
+  font-size:13px;
+  line-height:1.9;
+  color:#211c14;
+  margin-bottom:30px;
+}
+
+.final-cta .primary-btn {
+  background:#090909;
+  color:var(--gold2);
+}
+
+.final-cta .primary-btn:hover {
+  background:#222;
+}
+
+/* FOOTER - FUNDO PRETO */
+
+footer {
+  background:#050606;
+  padding:60px 0 25px;
+  border-top:1px solid #242424;
+  color:var(--white);
+}
+
+.footer-top {
+  display:flex;
+  justify-content:space-between;
+  gap:50px;
+  padding-bottom:50px;
+}
+
+.footer-brand p {
+  max-width:350px;
+  font-size:11px;
+  line-height:1.9;
+  color:#777;
+  margin-top:20px;
+}
+
+.footer-col h4 {
+  font-size:10px;
+  color:var(--gold2);
+  letter-spacing:2px;
+  margin-bottom:20px;
+}
+
+.footer-col a {
+  display:block;
+  color:#999;
+  font-size:11px;
+  margin-bottom:14px;
+  transition:.3s;
+}
+
+.footer-col a:hover {
+  color:var(--gold2);
+}
+
+.footer-bottom {
+  border-top:1px solid #252525;
+  padding-top:22px;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  font-size:9px;
+  color:#666;
+  letter-spacing:1px;
+}
+
+/* WHATSAPP */
+
+.whatsapp {
+  position:fixed;
+  right:25px;
+  bottom:25px;
+  width:60px;
+  height:60px;
+  background:#20c96b;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:white;
+  font-size:26px;
+  z-index:80;
+  box-shadow:0 0 0 0 rgba(32,201,107,.5);
+  animation:whatsPulse 2s infinite;
+  transition:.3s;
+}
+
+.whatsapp:hover {
+  transform:scale(1.1);
+}
+
+@keyframes whatsPulse {
+  0% {box-shadow:0 0 0 0 rgba(32,201,107,.5);}
+  70% {box-shadow:0 0 0 16px rgba(32,201,107,0);}
+  100% {box-shadow:0 0 0 0 rgba(32,201,107,0);}
+}
+
+/* ANIMAÇÕES DE ENTRADA */
+
+.reveal {
+  opacity:0;
+  transform:translateY(35px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+
+.reveal.show {
+  opacity:1;
+  transform:translateY(0);
+}
+
+.delay1 {transition-delay:.12s;}
+.delay2 {transition-delay:.24s;}
+.delay3 {transition-delay:.36s;}
+
+/* RESPONSIVIDADE */
+
+@media(max-width:900px) {
+
+  .nav-links {
+    display:none;
+    position:absolute;
+    top:88px;
+    left:0;
+    width:100%;
+    background:#101212;
+    padding:30px 5%;
+    flex-direction:column;
+    align-items:stretch;
+    gap:22px;
+    border-bottom:1px solid #333;
+  }
+
+  .nav-links.open {
+    display:flex;
+  }
+
+  .menu-btn {
+    display:block;
+  }
+
+  .hero {
+    min-height:800px;
+  }
+
+  .hero h1 {
+    font-size:100px;
+  }
+
+  .intro-layout,
+  .security-layout,
+  .tracking-grid {
+    grid-template-columns:1fr;
+    gap:65px;
+  }
+
+  .intro-visual {
+    max-width:550px;
+  }
+
+  .control-panel {
+    grid-template-columns:1fr;
+  }
+
+  .map-panel {
+    border-right:0;
+    border-bottom:1px solid #333;
+  }
+}
+
+@media(max-width:600px) {
+
+  .container {
+    width:88%;
+  }
+
+  header {
+    height:75px;
+  }
+
+  .nav-links {
+    top:75px;
+  }
+
+  .hero {
+    min-height:780px;
+    height:auto;
+    padding:140px 0 120px;
+  }
+
+  .hero-photo {
+    background-position:62% center;
+    opacity:.85;
+  }
+
+  .hero h1 {
+    font-size:clamp(66px,16vw,95px);
+    letter-spacing:-2px;
+  }
+
+  .hero-description {
+    font-size:12px;
+  }
+
+  .hero-side,
+  .hero-index {
+    display:none;
+  }
+
+  .hero-actions {
+    align-items:stretch;
+    flex-direction:column;
+    gap:20px;
+  }
+
+  .hero-actions .primary-btn {
+    justify-content:center;
+  }
+
+  .motion-divider {
+    height:70px;
+  }
+
+  .intro {
+    padding:100px 0;
+  }
+
+  .intro-layout {
+    gap:55px;
+  }
+
+  .intro-visual {
+    min-height:350px;
+  }
+
+  .intro-visual img {
+    height:350px;
+  }
+
+  .operation {
+    padding:85px 0;
+  }
+
+  .operation-heading,
+  .services-header {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .map-panel {
+    padding:20px;
+    min-height:400px;
+  }
+
+  .map-svg {
+    height:290px;
+  }
+
+  .map-caption {
+    left:20px;
+    right:20px;
+    bottom:18px;
+  }
+
+  .operation-info {
+    padding:35px 23px;
+  }
+
+  .services {
+    padding:95px 0;
+  }
+
+  .service-item {
+    grid-template-columns:40px 1fr 35px;
+    gap:12px;
+    padding:25px 5px;
+  }
+
+  .service-item h3 {
+    font-size:27px;
+  }
+
+  .service-item p {
+    grid-column:2;
+    grid-row:2;
+  }
+
+  .service-arrow {
+    grid-column:3;
+    grid-row:1/3;
+  }
+
+  .tracking {
+    padding:90px 0;
+  }
+
+  .tracking-grid {
+    gap:45px;
+  }
+
+  .tracking-image {
+    min-height:300px;
+  }
+
+  .security {
+    padding:95px 0;
+  }
+
+  .radar {
+    width:290px;
+  }
+
+  .final-cta {
+    padding:90px 0;
+  }
+
+  .cta-content h2 {
+    font-size:68px;
+  }
+
+  .footer-top {
+    flex-direction:column;
+    gap:40px;
+  }
+
+  .footer-bottom {
+    flex-direction:column;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+
+  .reveal {
+    opacity:1;
+    transform:none;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="noise"></div>
+
+<header>
+  <div class="container nav">
+
+    <a href="#inicio" class="brand">
+      <div class="brand-symbol">T</div>
+      <div>
+        <div class="brand-name">TMR <span>LOG</span></div>
+        <div class="brand-sub">TRANSPORTES</div>
+      </div>
+    </a>
+
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="Abrir menu" aria-expanded="false">☰</button>
+
+    <nav class="nav-links" id="nav">
+      <a href="#inicio" onclick="closeMenu()">INÍCIO</a>
+      <a href="#empresa" onclick="closeMenu()">A EMPRESA</a>
+      <a href="#operacao" onclick="closeMenu()">OPERAÇÃO</a>
+      <a href="#servicos" onclick="closeMenu()">SERVIÇOS</a>
+      <a href="#seguranca" onclick="closeMenu()">SEGURANÇA</a>
+      <a href="#contato" class="nav-quote" onclick="closeMenu()">SOLICITAR COTAÇÃO ↗</a>
+    </nav>
+
+  </div>
+</header>
+
+<main>
+
+<!-- 01. HERO - PRETO -->
+
+<section class="hero grid-bg" id="inicio">
+
+  <div class="hero-photo"></div>
+
+  <div class="container hero-inner">
+
+    <div class="hero-content reveal">
+
+      <div class="hero-label">
+        <span class="pulse-dot"></span>
+        OPERAÇÃO LOGÍSTICA • TRANSPORTE NACIONAL
+      </div>
+
+      <h1>
+        MOVIMENTO
+        <span class="line-gold">QUE GERA</span>
+        RESULTADOS.
+        <span class="line-small">TMR LOG TRANSPORTES</span>
+      </h1>
+
+      <p class="hero-description">
+        Conectamos operações, movimentamos mercadorias e
+        desenvolvemos soluções de transporte para empresas
+        que precisam de eficiência em cada etapa.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#contato" class="primary-btn">
+          SOLICITAR UMA COTAÇÃO <span>↗</span>
+        </a>
+
+        <a href="#empresa" class="text-link">
+          CONHEÇA A TMR LOG ↓
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div class="hero-side">TRANSPORTE RODOVIÁRIO NACIONAL</div>
+
+  <div class="hero-index">
+    <strong>01</strong>
+    <span>LOGÍSTICA EM MOVIMENTO</span>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    ROLE PARA EXPLORAR
+  </div>
+
+</section>
+
+<!-- DIVISOR ANIMADO -->
+
+<div class="motion-divider">
+  <div class="motion-core"></div>
+</div>
+
+<!-- 02. EMPRESA - BRANCO -->
+
+<section class="intro" id="empresa">
+
+  <div class="container intro-layout">
+
+    <div class="intro-visual reveal">
+
+      <img
+        src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=1100&q=85"
+        alt="Estrutura logística e armazenagem"
+      >
+
+      <div class="photo-label">
+        LOGÍSTICA QUE CONECTA
+      </div>
+
+    </div>
+
+    <div class="intro-copy reveal delay1">
+
+      <div class="eyebrow">01 / IDENTIDADE TMR LOG</div>
+
+      <h2>
+        NÃO É APENAS
+        <span class="gold">TRANSPORTAR.</span>
+        É FAZER ACONTECER.
+      </h2>
+
+      <p>
+        A TMR LOG é reconhecida por seus clientes pelo comprometimento,
+        qualidade e agilidade nas operações logísticas de grande,
+        médio e pequeno porte no transporte nacional.
+      </p>
+
+      <p>
+        Entendemos que cada empresa possui uma realidade diferente.
+        Por isso, trabalhamos com soluções práticas e personalizadas
+        para atender às necessidades de cada operação e contribuir
+        para a redução dos custos logísticos.
+      </p>
+
+      <div class="intro-bottom">
+
+        <strong>01</strong>
+
+        <span>
+          COMPROMISSO COM CADA ETAPA DO TRANSPORTE
+        </span>
+
+        <strong>02</strong>
+
+        <span>
+          FLEXIBILIDADE PARA DIFERENTES OPERAÇÕES
+        </span>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 03. OPERAÇÃO - PRETO -->
+
+<section class="operation grid-bg" id="operacao">
+
+  <div class="container">
+
+    <div class="operation-heading reveal">
+
+      <div>
+
+        <div class="eyebrow">
+          02 / ALCANCE OPERACIONAL
+        </div>
+
+        <h2>
+          CONEXÕES QUE<br>
+          <span class="gold">MOVIMENTAM</span> O BRASIL.
+        </h2>
+
+      </div>
+
+      <p>
+        Atuação em todo o território nacional, com alternativas
+        de transporte adaptadas às características de cada carga
+        e às necessidades de cada negócio.
+      </p>
+
+    </div>
+
+    <div class="control-panel reveal">
+
+      <div class="map-panel">
+
+        <div class="panel-top">
+
+          <span>VISÃO LOGÍSTICA / TMR LOG</span>
+
+          <span class="live-indicator">
+            <i></i> MONITORAMENTO
+          </span>
+
+        </div>
+
+        <svg class="map-svg" viewBox="0 0 600 360" role="img" aria-label="Ilustração de rotas logísticas no Brasil">
+
+          <path class="map-land" d="M205 20 L257 29 282 49 318 48 335 70 365 69 382 90 414 100 425 127 453 139 440 168 460 193 441 214 429 251 400 265 385 297 349 306 331 334 298 328 278 346 250 327 225 326 201 302 181 305 168 280 143 268 152 241 132 219 149 193 137 167 160 143 160 118 179 93 172 66 190 47 Z"/>
+
+          <path class="map-land" d="M80 68 L120 75 139 99 120 119 93 110 69 91 Z" opacity=".4"/>
+
+          <path class="route" d="M205 105 Q260 30 335 90 T410 160 T340 280 T220 235 T205 105"/>
+
+          <path class="route" d="M205 105 Q290 165 410 160"/>
+
+          <path class="route" d="M205 105 Q170 190 220 235"/>
+
+          <path class="route" d="M410 160 Q420 240 340 280"/>
+
+          <circle class="map-point" cx="205" cy="105" r="5"/>
+          <circle class="map-ring" cx="205" cy="105" r="9"/>
+
+          <circle class="map-point" cx="335" cy="90" r="5"/>
+          <circle class="map-ring" cx="335" cy="90" r="9"/>
+
+          <circle class="map-point" cx="410" cy="160" r="5"/>
+          <circle class="map-ring" cx="410" cy="160" r="9"/>
+
+          <circle class="map-point" cx="220" cy="235" r="5"/>
+          <circle class="map-ring" cx="220" cy="235" r="9"/>
+
+          <circle class="map-point" cx="340" cy="280" r="5"/>
+          <circle class="map-ring" cx="340" cy="280" r="9"/>
+
+          <text x="218" y="93" fill="#e4b65d" font-size="10">ROTA</text>
+          <text x="350" y="79" fill="#e4b65d" font-size="10">CONEXÃO</text>
+          <text x="422" y="153" fill="#e4b65d" font-size="10">DESTINO</text>
+
+        </svg>
+
+        <div class="map-caption">
+          <span>ATUAÇÃO NACIONAL</span>
+          <strong>ROTAS E CONEXÕES</strong>
+        </div>
+
+      </div>
+
+      <div class="operation-info">
+
+        <div class="eyebrow">
+          LOGÍSTICA PERSONALIZADA
+        </div>
+
+        <h3>
+          CADA CARGA TEM
+          <span class="gold">SEU CAMINHO.</span>
+        </h3>
+
+        <p>
+          A estrutura de transporte é pensada de acordo com
+          a necessidade da operação, buscando eficiência,
+          controle e melhor aproveitamento logístico.
+        </p>
+
+        <div class="status-list">
+
+          <div class="status-row">
+            <span>Alcance geográfico</span>
+            <span>NACIONAL</span>
+          </div>
+
+          <div class="status-row">
+            <span>Tipos de mercadoria</span>
+            <span>SECA E REFRIGERADA</span>
+          </div>
+
+          <div class="status-row">
+            <span>Modal de transporte</span>
+            <span>RODOVIÁRIO</span>
+          </div>
+
+          <div class="status-row">
+            <span>Monitoramento</span>
+            <span>24 HORAS</span>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 04. SERVIÇOS - BRANCO -->
+
+<section class="services" id="servicos">
+
+  <div class="container">
+
+    <div class="services-header reveal">
+
+      <div>
+
+        <div class="eyebrow">
+          03 / SOLUÇÕES LOGÍSTICAS
+        </div>
+
+        <h2>
+          UMA OPERAÇÃO.<br>
+          <span class="gold">MÚLTIPLAS SOLUÇÕES.</span>
+        </h2>
+
+      </div>
+
+      <p>
+        Serviços desenvolvidos para atender diferentes demandas
+        de transporte e distribuição, respeitando a realidade
+        de cada empresa.
+      </p>
+
+    </div>
+
+    <div class="service-list">
+
+      <article class="service-item reveal">
+
+        <div class="service-num">01</div>
+
+        <h3>Distribuição de mercadorias</h3>
+
+        <p>
+          Transporte de produtos secos e refrigerados,
+          de acordo com as exigências de cada carga.
+        </p>
+
+        <div class="service-arrow">↗</div>
+
+      </article>
+
+      <article class="service-item reveal">
+
+        <div class="service-num">02</div>
+
+        <h3>Transferência de cargas</h3>
+
+        <p>
+          Movimentação de mercadorias entre localidades,
+          com planejamento e agilidade.
+        </p>
+
+        <div class="service-arrow">↗</div>
+
+      </article>
+
+      <article class="service-item reveal">
+
+        <div class="service-num">03</div>
+
+        <h3>Transporte rodoviário</h3>
+
+        <p>
+          Atendimento por meio de frota própria e veículos
+          agregados para diferentes operações.
+        </p>
+
+        <div class="service-arrow">↗</div>
+
+      </article>
+
+      <article class="service-item reveal">
+
+        <div class="service-num">04</div>
+
+        <h3>Soluções personalizadas</h3>
+
+        <p>
+          Disponibilidade de veículos e alternativas logísticas
+          conforme a necessidade da empresa.
+        </p>
+
+        <div class="service-arrow">↗</div>
+
+      </article>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 05. MONITORAMENTO - PRETO -->
+
+<section class="tracking">
+
+  <div class="container tracking-grid">
+
+    <div class="tracking-image reveal"></div>
+
+    <div class="tracking-content reveal delay1">
+
+      <div class="eyebrow">
+        04 / CONTROLE E MONITORAMENTO
+      </div>
+
+      <h2>
+        CONTROLE
+        <span class="gold">24 HORAS.</span>
+        MAIS VISIBILIDADE
+        NA OPERAÇÃO.
+      </h2>
+
+      <p>
+        Os veículos são rastreados e acompanhados por uma central
+        de monitoramento 24 horas. Isso permite obter posicionamento
+        e informações sobre o status das cargas durante o transporte.
+      </p>
+
+      <div class="tracking-feature">
+
+        <div class="feature-check">✓</div>
+
+        <div>
+          <strong>Rastreamento de veículos</strong>
+          <p>Monitoramento das operações de transporte.</p>
+        </div>
+
+      </div>
+
+      <div class="tracking-feature">
+
+        <div class="feature-check">✓</div>
+
+        <div>
+          <strong>Central de monitoramento 24 horas</strong>
+          <p>Acompanhamento contínuo das operações.</p>
+        </div>
+
+      </div>
+
+      <div class="tracking-feature">
+
+        <div class="feature-check">✓</div>
+
+        <div>
+          <strong>Informações sobre as cargas</strong>
+          <p>Posicionamento e atualização sobre o status do transporte.</p>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 06. SEGURANÇA - BRANCO -->
+
+<section class="security" id="seguranca">
+
+  <div class="container security-layout">
+
+    <div class="security-copy reveal">
+
+      <div class="eyebrow">
+        05 / SEGURANÇA E PROTEÇÃO
+      </div>
+
+      <h2>
+        SUA CARGA
+        <span class="gold">MERECE</span>
+        PROTEÇÃO.
+      </h2>
+
+      <p>
+        Para reforçar a segurança das operações, a TMR LOG
+        mantém parceria com a Apisul Seguradora, uma das
+        empresas de destaque no segmento de seguros.
+      </p>
+
+      <p style="margin-top:18px">
+        Essa parceria integra nossas medidas de proteção
+        às mercadorias transportadas, reforçando o compromisso
+        com a responsabilidade em cada operação.
+      </p>
+
+      <div class="security-mark">
+
+        <div class="shield">✓</div>
+
+        <span>
+          <strong>COMPROMISSO COM A PROTEÇÃO DA CARGA</strong><br>
+          Rastreamento, monitoramento e parceria em segurança.
+        </span>
+
+      </div>
+
+    </div>
+
+    <div class="radar reveal delay1">
+
+      <div class="radar-center">TMR</div>
+
+      <div class="radar-point rp1"></div>
+      <div class="radar-point rp2"></div>
+      <div class="radar-point rp3"></div>
+      <div class="radar-point rp4"></div>
+
+      <div class="radar-label">
+        MONITORAMENTO DE OPERAÇÕES
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- 07. CONTATO - DOURADO -->
+
+<section class="final-cta" id="contato">
+
+  <div class="container">
+
+    <div class="cta-content reveal">
+
+      <div class="eyebrow">
+        06 / SUA OPERAÇÃO COMEÇA AQUI
+      </div>
+
+      <h2>
+        VAMOS
+        <span>MOVIMENTAR</span>
+        SEU NEGÓCIO?
+      </h2>
+
+      <p>
+        Apresente sua necessidade de transporte.
+        A TMR LOG está preparada para avaliar a operação
+        e encontrar uma solução logística adequada à sua empresa.
+      </p>
+
+      <a
+        href="https://wa.me/5500000000000?text=Olá!%20Gostaria%20de%20solicitar%20uma%20cotação%20com%20a%20TMR%20LOG."
+        target="_blank"
+        rel="noopener"
+        class="primary-btn"
+      >
+        SOLICITAR COTAÇÃO <span>↗</span>
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER - PRETO -->
+
+<footer>
+
+  <div class="container">
+
+    <div class="footer-top">
+
+      <div class="footer-brand">
+
+        <a href="#inicio" class="brand">
+
+          <div class="brand-symbol">T</div>
+
+          <div>
+            <div class="brand-name">TMR <span>LOG</span></div>
+            <div class="brand-sub">TRANSPORTES</div>
+          </div>
+
+        </a>
+
+        <p>
+          Comprometimento, qualidade e agilidade em soluções
+          logísticas para operações de transporte nacional.
+        </p>
+
+      </div>
+
+      <div class="footer-col">
+
+        <h4>EXPLORAR</h4>
+
+        <a href="#empresa">A empresa</a>
+        <a href="#operacao">Nossa atuação</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#seguranca">Segurança</a>
+
+      </div>
+
+      <div class="footer-col">
+
+        <h4>CONTATO</h4>
+
+        <a href="#contato">Solicitar cotação</a>
+
+        <a
+          href="https://wa.me/5500000000000"
+          target="_blank"
+          rel="noopener"
+        >
+          WhatsApp
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      <span>
+        © <span id="year"></span> TMR LOG TRANSPORTES.
+        TODOS OS DIREITOS RESERVADOS.
+      </span>
+
+      <span>
+        TRANSPORTE • LOGÍSTICA • MOVIMENTO
+      </span>
+
+    </div>
+
+  </div>
+
+</footer>
+
+<!-- WHATSAPP -->
+
+<a
+  href="https://wa.me/5500000000000?text=Olá!%20Gostaria%20de%20conhecer%20a%20TMR%20LOG."
+  class="whatsapp"
+  target="_blank"
+  rel="noopener"
+  aria-label="WhatsApp"
+>☎</a>
+
+<script>
+
+// MENU MOBILE
+
+function toggleMenu() {
+
+  const nav = document.getElementById('nav');
+  const btn = document.querySelector('.menu-btn');
+
+  const open = nav.classList.toggle('open');
+
+  btn.setAttribute('aria-expanded', open);
+  btn.textContent = open ? '×' : '☰';
+
+}
+
+function closeMenu() {
+
+  document.getElementById('nav').classList.remove('open');
+
+  document.querySelector('.menu-btn').setAttribute(
+    'aria-expanded',
+    'false'
+  );
+
+  document.querySelector('.menu-btn').textContent = '☰';
+
+}
+
+// ANIMAÇÕES DE ENTRADA
+
+const revealObserver = new IntersectionObserver(
+  (entries, observer) => {
+
+    entries.forEach(entry => {
+
+      if (entry.isIntersecting) {
+
+        entry.target.classList.add('show');
+
+        observer.unobserve(entry.target);
+
+      }
+
+    });
+
+  },
+  {
+    threshold: .12
+  }
+);
+
+document.querySelectorAll('.reveal').forEach(element => {
+
+  revealObserver.observe(element);
+
+});
+
+// ANO AUTOMÁTICO
+
+document.getElementById('year').textContent =
+  new Date().getFullYear();
+
+</script>
+
+</body>
+</html>
